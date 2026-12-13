@@ -1,0 +1,29 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sort files
+        run: |
+          mkdir -p src/main/java/comp/client src/main/resources
+          for f in MenuScreen CompanionRenderer CompanionsClient; do
+            if [ -f $f.java ]; then mv $f.java src/main/java/comp/client/; fi
+          done
+          for f in CompanionEntity CompanionsMod Llm Payloads Task; do
+            if [ -f $f.java ]; then mv $f.java src/main/java/comp/; fi
+          done
+          if [ -f fabric.mod.json ]; then mv fabric.mod.json src/main/resources/; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: build/libs/*.jar
