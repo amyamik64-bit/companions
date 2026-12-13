@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "companions",
+  "version": "1.0.0",
+  "name": "AI Companions",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["comp.CompanionsMod"],
+    "client": ["comp.client.CompanionsClient"]
+  },
+  "depends": { "minecraft": "1.21.1", "fabricloader": ">=0.16.0", "fabric-api": "*", "java": ">=21" }
+}
